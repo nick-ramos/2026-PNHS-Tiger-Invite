@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plainfield North High School Tiger Invite 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #B00020;
+    --crimson-bright: #E63946;
+    --crimson-dark: #7A0016;
+    --black: #0A0A0A;
+    --black-2: #131313;
+    --black-3: #1C1C1C;
+    --white: #FFFFFF;
+    --gray: #888;
+    --gray-light: #BBB;
+    --border: #2A2A2A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .hero {
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(176,0,32,0.85) 0%, rgba(10,10,10,0.95) 100%),
+      repeating-linear-gradient(45deg, #1a1a1a 0 12px, #0e0e0e 12px 24px);
+    padding: 60px 24px 36px;
+    border-bottom: 4px solid var(--crimson);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(230,57,70,0.18), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--crimson-bright);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1.title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  h1.title span {
+    color: var(--crimson-bright);
+  }
+  .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--gray-light);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== STAT BAND ===== */
+  .stat-band {
+    background: var(--black-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .stat-band-track {
+    display: flex;
+    gap: 0;
+    animation: scroll 35s linear infinite;
+    white-space: nowrap;
+    padding: 18px 0;
+  }
+  .stat-band-track:hover {
+    animation-play-state: paused;
+  }
+  .stat-item {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 32px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stat-item .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--crimson-bright);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .stat-item .num {
+    color: var(--crimson-bright);
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ===== NAV ===== */
+  nav.tabs {
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .tabs-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 24px;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .tab {
+    background: transparent;
+    border: none;
+    color: var(--gray-light);
+    font-family: 'Anton', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 22px 28px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .tab:hover {
+    color: var(--white);
+    background: rgba(176,0,32,0.08);
+  }
+  .tab.active {
+    color: var(--white);
+    border-bottom-color: var(--crimson-bright);
+  }
+
+  /* ===== MAIN ===== */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--crimson);
+  }
+  .section-head h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .section-head .meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ===== POOL TABS ===== */
+  .pool-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .pool-tab {
+    background: var(--black-2);
+    border: 1px solid var(--border);
+    color: var(--gray-light);
+    font-family: 'Anton', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pool-tab:hover {
+    border-color: var(--crimson);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  .pool-tab.active {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--white);
+  }
+  .pool-panel { display: none; }
+  .pool-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  .pool-header {
+    background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-radius: 4px 4px 0 0;
+  }
+  .pool-header .pool-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pool-header .court {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    background: rgba(0,0,0,0.4);
+    padding: 6px 12px;
+    border-radius: 3px;
+  }
+
+  /* ===== SCHEDULE GRID ===== */
+  .game-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .game-card {
+    background: var(--black-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--crimson);
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    align-items: center;
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+  .game-card:hover {
+    transform: translateX(6px);
+    border-left-color: var(--crimson-bright);
+    background: var(--black-3);
+    box-shadow: -8px 0 24px -10px rgba(176,0,32,0.6);
+  }
+  .game-time {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    color: var(--crimson-bright);
+    letter-spacing: 0.04em;
+  }
+  .game-time small {
+    font-size: 14px;
+    color: var(--gray);
+    margin-left: 4px;
+  }
+  .game-teams {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    flex-wrap: wrap;
+  }
+  .game-teams .vs {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0.2em;
+    background: var(--black);
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  /* ===== TEAMS GRID ===== */
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .team-card {
+    background: var(--black-2);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--crimson);
+    transition: width 0.25s ease;
+  }
+  .team-card:hover {
+    transform: translateY(-4px);
+    background: var(--black-3);
+    box-shadow: 0 12px 32px -12px rgba(176,0,32,0.5);
+  }
+  .team-card:hover::before {
+    width: 8px;
+    background: var(--crimson-bright);
+  }
+  .team-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .team-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .host-badge {
+    display: inline-block;
+    background: var(--crimson);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ===== RESULTS ===== */
+  .admin-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--black-2);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .admin-bar .status {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  .admin-bar .status.locked::before {
+    content: '🔒 ';
+  }
+  .admin-bar .status.unlocked {
+    color: var(--crimson-bright);
+  }
+  .admin-bar .status.unlocked::before {
+    content: '🔓 ';
+  }
+  .admin-bar input[type=password] {
+    background: var(--black);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    border-radius: 3px;
+    flex: 1;
+    min-width: 160px;
+  }
+  .admin-bar input[type=password]:focus {
+    outline: none;
+    border-color: var(--crimson-bright);
+  }
+
+  .btn {
+    font-family: 'Anton', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 11px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--crimson);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background: var(--crimson-bright);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--gray-light);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover {
+    color: var(--white);
+    border-color: var(--crimson);
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--crimson-bright);
+    border: 1px solid var(--crimson);
+  }
+  .btn-danger:hover {
+    background: var(--crimson);
+    color: var(--white);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .results-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  @media (min-width: 1024px) {
+    .results-layout { grid-template-columns: 1fr 1.1fr; }
+  }
+
+  .card {
+    background: var(--black-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .card h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: var(--white);
+    border-bottom: 2px solid var(--crimson);
+    padding-bottom: 10px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .form-row.single { grid-template-columns: 1fr; }
+  .form-field label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .form-field input, .form-field select {
+    width: 100%;
+    background: var(--black);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 11px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    border-radius: 3px;
+  }
+  .form-field input:focus, .form-field select:focus {
+    outline: none;
+    border-color: var(--crimson-bright);
+  }
+  .form-field input:disabled, .form-field select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .results-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 460px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .result-row {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--crimson);
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    transition: all 0.2s ease;
+  }
+  .result-row:hover {
+    border-left-color: var(--crimson-bright);
+    background: var(--black-3);
+  }
+  .result-matchup {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .result-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gray-light);
+    margin-top: 4px;
+  }
+  .result-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-right: 8px;
+    text-transform: uppercase;
+  }
+  .badge.win  { background: #1F7A3A; color: var(--white); }
+  .badge.loss { background: var(--crimson); color: var(--white); }
+
+  .empty {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ===== STANDINGS TABLE ===== */
+  .standings-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  table.standings {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    min-width: 540px;
+  }
+  table.standings thead th {
+    background: var(--black);
+    color: var(--gray-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 2px solid var(--crimson);
+    white-space: nowrap;
+  }
+  table.standings tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.standings tbody tr {
+    transition: background 0.15s ease;
+  }
+  table.standings tbody tr:hover {
+    background: rgba(176,0,32,0.08);
+  }
+  table.standings tbody tr:last-child td { border-bottom: none; }
+  .rank-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: var(--crimson);
+    color: var(--white);
+    font-family: 'Anton', sans-serif;
+    font-size: 13px;
+    border-radius: 50%;
+  }
+  .rank-pill.gold   { background: #D4AF37; color: #000; }
+  .rank-pill.silver { background: #C0C0C0; color: #000; }
+  .rank-pill.bronze { background: #CD7F32; color: #000; }
+  .team-cell {
+    font-weight: 700;
+  }
+  .num-cell {
+    font-family: 'DM Mono', monospace;
+    text-align: center;
+  }
+  .pd-positive { color: #4ADE80; }
+  .pd-negative { color: var(--crimson-bright); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 24px;
+    text-align: center;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ===== UTILITY ===== */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--crimson); }
+
+  @media (max-width: 600px) {
+    .game-card { grid-template-columns: 1fr; }
+    .game-time { font-size: 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .tab { font-size: 16px; padding: 18px 18px; }
+    .hero { padding: 48px 24px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">May 9, 2026 · Plainfield, IL</div>
+    <h1 class="title">Tiger Invite <span>2026</span></h1>
+    <div class="subtitle">Plainfield North High School · Volleyball Tournament</div>
+  </div>
+</header>
+
+<div class="stat-band" aria-hidden="true">
+  <div class="stat-band-track" id="statTrack"></div>
+</div>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-tab="results">Results</button>
+    <button class="tab" data-tab="schedule">Schedule</button>
+    <button class="tab" data-tab="teams">Teams</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ RESULTS PANEL ============ -->
+  <section class="panel active" id="panel-results">
+    <div class="section-head">
+      <h2>Live Results &amp; Standings</h2>
+      <div class="meta">Updates in real time</div>
+    </div>
+
+    <div class="admin-bar">
+      <span id="adminStatus" class="status locked">Admin Locked</span>
+      <input type="password" id="adminPwd" placeholder="Enter admin password" autocomplete="off"/>
+      <button class="btn btn-primary" id="btnLogin">Unlock</button>
+      <button class="btn btn-ghost" id="btnLogout" style="display:none;">Lock</button>
+    </div>
+
+    <div class="results-layout">
+      <div class="card">
+        <h3 id="formHeading">Add Match Result</h3>
+        <form id="resultForm">
+          <input type="hidden" id="editId" value="" />
+          <div class="form-row">
+            <div class="form-field">
+              <label for="teamA">Team A</label>
+              <select id="teamA" required disabled></select>
+            </div>
+            <div class="form-field">
+              <label for="teamB">Team B</label>
+              <select id="teamB" required disabled></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="setsA">Sets Won — Team A</label>
+              <input type="number" id="setsA" min="0" max="5" value="0" required disabled />
+            </div>
+            <div class="form-field">
+              <label for="setsB">Sets Won — Team B</label>
+              <input type="number" id="setsB" min="0" max="5" value="0" required disabled />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="ptsA">Total Points — Team A</label>
+              <input type="number" id="ptsA" min="0" value="0" required disabled />
+            </div>
+            <div class="form-field">
+              <label for="ptsB">Total Points — Team B</label>
+              <input type="number" id="ptsB" min="0" value="0" required disabled />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="btnSave" disabled>Save Result</button>
+            <button class="btn btn-ghost" type="button" id="btnCancel" style="display:none;">Cancel Edit</button>
+            <button class="btn btn-danger" type="button" id="btnClearAll" disabled>Clear All</button>
+          </div>
+        </form>
+
+        <div class="results-list" id="resultsList">
+          <div class="empty">No results yet</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Standings</h3>
+        <div class="standings-wrap">
+          <table class="standings">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Team</th>
+                <th class="num-cell">W</th>
+                <th class="num-cell">L</th>
+                <th class="num-cell">Win %</th>
+                <th class="num-cell">Sets W</th>
+                <th class="num-cell">Sets L</th>
+                <th class="num-cell">PF</th>
+                <th class="num-cell">PA</th>
+                <th class="num-cell">PD</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCHEDULE PANEL ============ -->
+  <section class="panel" id="panel-schedule">
+    <div class="section-head">
+      <h2>Tournament Schedule</h2>
+      <div class="meta">Saturday · May 9, 2026</div>
+    </div>
+
+    <div class="pool-tabs" id="poolTabs">
+      <button class="pool-tab active" data-pool="A">Pool A</button>
+      <button class="pool-tab" data-pool="B">Pool B</button>
+      <button class="pool-tab" data-pool="C">Pool C</button>
+      <button class="pool-tab" data-pool="D">Pool D</button>
+    </div>
+
+    <div id="poolContainer"></div>
+  </section>
+
+  <!-- ============ TEAMS PANEL ============ -->
+  <section class="panel" id="panel-teams">
+    <div class="section-head">
+      <h2>Participating Teams</h2>
+      <div class="meta">12 Teams · 4 Pools</div>
+    </div>
+    <div class="teams-grid" id="teamsGrid"></div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Plainfield North High School · Tiger Invite
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const TEAMS = [
+  { name: 'Bolingbrook', pool: 'C' },
+  { name: 'Downers Grove North', pool: 'D' },
+  { name: 'Geneva', pool: 'C' },
+  { name: 'Lincoln-Way Central', pool: 'C' },
+  { name: 'Lockport', pool: 'B' },
+  { name: 'Marist', pool: 'A' },
+  { name: 'Marmion Academy', pool: 'B' },
+  { name: 'Neuqua Valley', pool: 'D' },
+  { name: 'Plainfield East', pool: 'A' },
+  { name: 'Plainfield North', pool: 'B', host: true },
+  { name: 'Plainfield South', pool: 'A' },
+  { name: 'West Aurora', pool: 'D' },
+];
+
+const POOLS = {
+  A: {
+    name: 'Pool A',
+    court: 'Court 2 — Fieldhouse',
+    games: [
+      { time: '8:00 AM', a: 'Marist', b: 'Plainfield South' },
+      { time: '9:00 AM', a: 'Marist', b: 'Plainfield East' },
+      { time: '10:00 AM', a: 'Plainfield East', b: 'Plainfield South' },
+    ]
+  },
+  B: {
+    name: 'Pool B',
+    court: 'Court 1 — Main Gym',
+    games: [
+      { time: '8:00 AM', a: 'Plainfield North', b: 'Marmion Academy' },
+      { time: '9:00 AM', a: 'Plainfield North', b: 'Lockport' },
+      { time: '10:00 AM', a: 'Lockport', b: 'Marmion Academy' },
+    ]
+  },
+  C: {
+    name: 'Pool C',
+    court: 'Court 3 — Fieldhouse',
+    games: [
+      { time: '8:00 AM', a: 'Bolingbrook', b: 'Geneva' },
+      { time: '9:00 AM', a: 'Bolingbrook', b: 'Lincoln-Way Central' },
+      { time: '10:00 AM', a: 'Lincoln-Way Central', b: 'Geneva' },
+    ]
+  },
+  D: {
+    name: 'Pool D',
+    court: 'Court 4 — Fieldhouse',
+    games: [
+      { time: '8:00 AM', a: 'Downers Grove North', b: 'West Aurora' },
+      { time: '9:00 AM', a: 'Downers Grove North', b: 'Neuqua Valley' },
+      { time: '10:00 AM', a: 'Neuqua Valley', b: 'West Aurora' },
+    ]
+  },
+};
+
+const ADMIN_PASSWORD = 'tigers2026';
+const STORAGE_KEY = 'tiger-invite-2026-results';
+const ADMIN_KEY  = 'tiger-invite-2026-admin';
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let results = loadResults();
+let adminUnlocked = sessionStorage.getItem(ADMIN_KEY) === '1';
+
+/* ============================================================
+   PERSISTENCE
+   ============================================================ */
+function loadResults() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+function saveResults() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+}
+
+/* ============================================================
+   STAT BAND
+   ============================================================ */
+function buildStatBand() {
+  const items = [
+    { label: 'Teams', num: '12' },
+    { label: 'Pools', num: '4' },
+    { label: 'Courts', num: '4' },
+    { label: 'Pool Matches', num: '12' },
+    { label: 'Games Start', num: '8 AM' },
+    { label: 'Host', num: 'Plainfield North' },
+    { label: 'Date', num: 'May 9' },
+  ];
+  const html = items.map(i =>
+    `<div class="stat-item"><span class="dot"></span><span class="num">${i.num}</span> ${i.label}</div>`
+  ).join('');
+  // duplicate for seamless scroll
+  document.getElementById('statTrack').innerHTML = html + html;
+}
+
+/* ============================================================
+   TAB NAV
+   ============================================================ */
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============================================================
+   SCHEDULE
+   ============================================================ */
+function renderSchedule() {
+  const container = document.getElementById('poolContainer');
+  container.innerHTML = Object.keys(POOLS).map(key => {
+    const p = POOLS[key];
+    const games = p.games.map(g => `
+      <div class="game-card">
+        <div class="game-time">${g.time}</div>
+        <div class="game-teams">
+          <span>${g.a}</span>
+          <span class="vs">VS</span>
+          <span>${g.b}</span>
+        </div>
+      </div>
+    `).join('');
+    return `
+      <div class="pool-panel ${key === 'A' ? 'active' : ''}" data-pool="${key}">
+        <div class="pool-header">
+          <div class="pool-name">${p.name}</div>
+          <div class="court">${p.court}</div>
+        </div>
+        <div class="game-grid">${games}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.pool-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pool-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.pool-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      container.querySelector(`.pool-panel[data-pool="${btn.dataset.pool}"]`).classList.add('active');
+    });
+  });
+}
+
+/* ============================================================
+   TEAMS
+   ============================================================ */
+function renderTeams() {
+  document.getElementById('teamsGrid').innerHTML = TEAMS.map(t => `
+    <div class="team-card">
+      <div class="team-name">${t.name}</div>
+      <div class="team-meta">Pool ${t.pool}</div>
+      ${t.host ? '<div class="host-badge">Host</div>' : ''}
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+const adminStatus = document.getElementById('adminStatus');
+const adminPwd    = document.getElementById('adminPwd');
+const btnLogin    = document.getElementById('btnLogin');
+const btnLogout   = document.getElementById('btnLogout');
+
+function applyAdminUI() {
+  const formInputs = document.querySelectorAll('#resultForm input, #resultForm select, #resultForm button');
+  formInputs.forEach(el => {
+    if (el.type !== 'hidden') el.disabled = !adminUnlocked;
+  });
+  if (adminUnlocked) {
+    adminStatus.className = 'status unlocked';
+    adminStatus.textContent = 'Admin Unlocked';
+    adminPwd.style.display = 'none';
+    btnLogin.style.display = 'none';
+    btnLogout.style.display = 'inline-block';
+  } else {
+    adminStatus.className = 'status locked';
+    adminStatus.textContent = 'Admin Locked';
+    adminPwd.style.display = '';
+    btnLogin.style.display = 'inline-block';
+    btnLogout.style.display = 'none';
+  }
+  renderResults();
+}
+
+btnLogin.addEventListener('click', () => {
+  if (adminPwd.value === ADMIN_PASSWORD) {
+    adminUnlocked = true;
+    sessionStorage.setItem(ADMIN_KEY, '1');
+    adminPwd.value = '';
+    applyAdminUI();
+  } else {
+    adminPwd.value = '';
+    adminPwd.placeholder = 'Incorrect password';
+    adminPwd.style.borderColor = 'var(--crimson-bright)';
+    setTimeout(() => {
+      adminPwd.placeholder = 'Enter admin password';
+      adminPwd.style.borderColor = '';
+    }, 1800);
+  }
+});
+adminPwd.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); btnLogin.click(); }
+});
+btnLogout.addEventListener('click', () => {
+  adminUnlocked = false;
+  sessionStorage.removeItem(ADMIN_KEY);
+  resetForm();
+  applyAdminUI();
+});
+
+/* ============================================================
+   RESULT FORM
+   ============================================================ */
+const teamASel  = document.getElementById('teamA');
+const teamBSel  = document.getElementById('teamB');
+const setsAEl   = document.getElementById('setsA');
+const setsBEl   = document.getElementById('setsB');
+const ptsAEl    = document.getElementById('ptsA');
+const ptsBEl    = document.getElementById('ptsB');
+const editIdEl  = document.getElementById('editId');
+const formEl    = document.getElementById('resultForm');
+const btnCancel = document.getElementById('btnCancel');
+const btnClear  = document.getElementById('btnClearAll');
+const formHead  = document.getElementById('formHeading');
+const btnSave   = document.getElementById('btnSave');
+
+function populateTeamSelects() {
+  const opts = '<option value="">Select team…</option>' +
+    TEAMS.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+  teamASel.innerHTML = opts;
+  teamBSel.innerHTML = opts;
+}
+
+function resetForm() {
+  formEl.reset();
+  editIdEl.value = '';
+  formHead.textContent = 'Add Match Result';
+  btnSave.textContent = 'Save Result';
+  btnCancel.style.display = 'none';
+}
+
+formEl.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!adminUnlocked) return;
+
+  const a = teamASel.value;
+  const b = teamBSel.value;
+  if (!a || !b) { alert('Select both teams.'); return; }
+  if (a === b)  { alert('Team A and Team B must be different.'); return; }
+
+  const setsA = parseInt(setsAEl.value, 10) || 0;
+  const setsB = parseInt(setsBEl.value, 10) || 0;
+  const ptsA  = parseInt(ptsAEl.value, 10)  || 0;
+  const ptsB  = parseInt(ptsBEl.value, 10)  || 0;
+
+  if (setsA === setsB) { alert('Sets must have a winner. Adjust sets won.'); return; }
+
+  const record = {
+    id: editIdEl.value || ('r' + Date.now() + Math.floor(Math.random()*1000)),
+    teamA: a, teamB: b,
+    setsA, setsB, ptsA, ptsB,
+    ts: Date.now()
+  };
+
+  if (editIdEl.value) {
+    const idx = results.findIndex(r => r.id === editIdEl.value);
+    if (idx >= 0) results[idx] = record;
+  } else {
+    results.push(record);
+  }
+  saveResults();
+  resetForm();
+  renderResults();
+  renderStandings();
+});
+
+btnCancel.addEventListener('click', resetForm);
+
+btnClear.addEventListener('click', () => {
+  if (!adminUnlocked) return;
+  if (results.length === 0) return;
+  if (confirm('Clear ALL results? This cannot be undone.')) {
+    results = [];
+    saveResults();
+    resetForm();
+    renderResults();
+    renderStandings();
+  }
+});
+
+/* ============================================================
+   RESULTS LIST
+   ============================================================ */
+function renderResults() {
+  const list = document.getElementById('resultsList');
+  if (results.length === 0) {
+    list.innerHTML = '<div class="empty">No results yet</div>';
+    renderStandings();
+    return;
+  }
+  // newest first
+  const sorted = [...results].sort((x, y) => y.ts - x.ts);
+  list.innerHTML = sorted.map(r => {
+    const aWon = r.setsA > r.setsB;
+    const winner = aWon ? r.teamA : r.teamB;
+    const loser  = aWon ? r.teamB : r.teamA;
+    const winSets = aWon ? r.setsA : r.setsB;
+    const loseSets = aWon ? r.setsB : r.setsA;
+    const winPts = aWon ? r.ptsA : r.ptsB;
+    const losePts = aWon ? r.ptsB : r.ptsA;
+    const pd = (r.ptsA + r.ptsB) > 0 ? Math.abs(r.ptsA - r.ptsB) : 0;
+    return `
+      <div class="result-row">
+        <div>
+          <div class="result-matchup">
+            <span class="badge win">W</span>${winner}
+            <span style="color:var(--gray);"> def. </span>
+            <span class="badge loss">L</span>${loser}
+          </div>
+          <div class="result-score">Sets ${winSets}-${loseSets} · Points ${winPts}-${losePts} · PD +${pd}</div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-ghost" data-edit="${r.id}" ${adminUnlocked ? '' : 'disabled'}>Edit</button>
+          <button class="btn btn-danger" data-del="${r.id}" ${adminUnlocked ? '' : 'disabled'}>×</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', () => beginEdit(btn.dataset.edit));
+  });
+  list.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', () => deleteResult(btn.dataset.del));
+  });
+
+  renderStandings();
+}
+
+function beginEdit(id) {
+  if (!adminUnlocked) return;
+  const r = results.find(x => x.id === id);
+  if (!r) return;
+  editIdEl.value = r.id;
+  teamASel.value = r.teamA;
+  teamBSel.value = r.teamB;
+  setsAEl.value = r.setsA;
+  setsBEl.value = r.setsB;
+  ptsAEl.value  = r.ptsA;
+  ptsBEl.value  = r.ptsB;
+  formHead.textContent = 'Edit Match Result';
+  btnSave.textContent = 'Update Result';
+  btnCancel.style.display = 'inline-block';
+  formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function deleteResult(id) {
+  if (!adminUnlocked) return;
+  if (!confirm('Delete this result?')) return;
+  results = results.filter(r => r.id !== id);
+  saveResults();
+  if (editIdEl.value === id) resetForm();
+  renderResults();
+}
+
+/* ============================================================
+   STANDINGS
+   ============================================================ */
+function computeStandings() {
+  const map = {};
+  TEAMS.forEach(t => {
+    map[t.name] = {
+      team: t.name,
+      wins: 0, losses: 0,
+      setsW: 0, setsL: 0,
+      pf: 0, pa: 0,
+    };
+  });
+
+  results.forEach(r => {
+    if (!map[r.teamA] || !map[r.teamB]) return;
+    const A = map[r.teamA], B = map[r.teamB];
+    A.setsW += r.setsA; A.setsL += r.setsB;
+    B.setsW += r.setsB; B.setsL += r.setsA;
+    A.pf += r.ptsA; A.pa += r.ptsB;
+    B.pf += r.ptsB; B.pa += r.ptsA;
+    if (r.setsA > r.setsB) { A.wins++; B.losses++; }
+    else if (r.setsB > r.setsA) { B.wins++; A.losses++; }
+  });
+
+  const rows = Object.values(map).map(s => {
+    const games = s.wins + s.losses;
+    const pct = games > 0 ? s.wins / games : 0;
+    const pd = s.pf - s.pa;
+    return { ...s, games, pct, pd };
+  });
+
+  rows.sort((a, b) => {
+    if (b.pct !== a.pct) return b.pct - a.pct;
+    if (b.pd  !== a.pd)  return b.pd  - a.pd;
+    return a.team.localeCompare(b.team);
+  });
+  return rows;
+}
+
+function renderStandings() {
+  const rows = computeStandings();
+  const tbody = document.getElementById('standingsBody');
+  tbody.innerHTML = rows.map((r, i) => {
+    let pillCls = '';
+    if (i === 0) pillCls = 'gold';
+    else if (i === 1) pillCls = 'silver';
+    else if (i === 2) pillCls = 'bronze';
+    const pdCls = r.pd > 0 ? 'pd-positive' : (r.pd < 0 ? 'pd-negative' : '');
+    const pdTxt = (r.pd > 0 ? '+' : '') + r.pd;
+    const pctTxt = r.games > 0 ? (r.pct * 100).toFixed(1) + '%' : '—';
+    return `
+      <tr>
+        <td><span class="rank-pill ${pillCls}">${i + 1}</span></td>
+        <td class="team-cell">${r.team}</td>
+        <td class="num-cell">${r.wins}</td>
+        <td class="num-cell">${r.losses}</td>
+        <td class="num-cell">${pctTxt}</td>
+        <td class="num-cell">${r.setsW}</td>
+        <td class="num-cell">${r.setsL}</td>
+        <td class="num-cell">${r.pf}</td>
+        <td class="num-cell">${r.pa}</td>
+        <td class="num-cell ${pdCls}">${pdTxt}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+buildStatBand();
+populateTeamSelects();
+renderSchedule();
+renderTeams();
+applyAdminUI();
+renderResults();
+</script>
+
+</body>
+</html>
